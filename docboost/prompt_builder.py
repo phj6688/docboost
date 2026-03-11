@@ -60,6 +60,38 @@ def _extract_focus_terms(task_prompt: str) -> list[str]:
     return focus
 
 
+def _rerank_by_focus(phrases: list[str], focus_terms: list[str]) -> list[str]:
+    """
+    Reorder phrases so that those containing at least one focus term appear
+    first (preserving relative order within each group). Phrases with more
+    focus-term hits are ranked higher within the promoted group.
+    This steers the 'Key concepts' header toward question-relevant vocabulary
+    in multi-topic documents where globally frequent phrases may belong to
+    unrelated sections.
+    """
+    if not focus_terms:
+        return phrases
+
+    focus_set: set[str] = {t.lower() for t in focus_terms}
+
+    def _hit_count(phrase: str) -> int:
+        phrase_tokens = set(re.findall(r"[a-zA-Z]+", phrase.lower()))
+        return len(phrase_tokens & focus_set)
+
+    promoted: list[tuple[int, str]] = []
+    demoted: list[str] = []
+    for phrase in phrases:
+        hits = _hit_count(phrase)
+        if hits > 0:
+            promoted.append((hits, phrase))
+        else:
+            demoted.append(phrase)
+
+    # Sort promoted group by hit count descending, stable within same count
+    promoted.sort(key=lambda x: x[0], reverse=True)
+    return [p for _, p in promoted] + demoted
+
+
 @dataclass
 class EnrichedPrompt:
     enriched_prompt: str
@@ -83,7 +115,7 @@ def build_enriched_prompt(
 
     Format A (extraction active):
         Key concepts in this document: phrase1, phrase2, ...
-        Focus on: term1, term2, ...   ← NEW: derived from the question
+        Focus on: term1, term2, ...   <- derived from the question
 
         {task_prompt}
 
@@ -92,7 +124,7 @@ def build_enriched_prompt(
         {document}
 
     Format B (extraction inactive):
-        Focus on: term1, term2, ...   ← NEW: derived from the question
+        Focus on: term1, term2, ...   <- derived from the question
 
         {task_prompt}
 
@@ -103,6 +135,9 @@ def build_enriched_prompt(
     Caps injected header at MAX_PHRASES phrases and MAX_HEADER_WORDS words.
     If extraction_active is False, returns the raw prompt with only the
     conciseness instruction and focus hint prepended.
+
+    Phrases are reranked so those overlapping with question focus terms
+    appear first, guiding the LLM toward question-relevant document sections.
     """
     raw_words = len((task_prompt + " " + document).split())
 
@@ -126,8 +161,11 @@ def build_enriched_prompt(
             extraction_active=False,
         )
 
+    # Rerank phrases to surface question-relevant ones first
+    reranked_phrases = _rerank_by_focus(phrases, focus_terms)
+
     # Truncate to MAX_PHRASES, then trim to MAX_HEADER_WORDS budget
-    selected: list[str] = phrases[:MAX_PHRASES]
+    selected: list[str] = reranked_phrases[:MAX_PHRASES]
     header_words: list[str] = []
     word_count = 0
     trimmed: list[str] = []
