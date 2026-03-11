@@ -1,0 +1,407 @@
+[
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "On what page does the section on 'Screening for Heat Intolerance' begin?",
+    "answer": "The section on Screening for Heat Intolerance begins on page 79.",
+    "context_offset": 26543
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "Which appendix in the document contains a Urine Chart?",
+    "answer": "Appendix B contains the Urine Chart.",
+    "context_offset": 26543
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What does the abbreviation 'ADH' stand for as listed in the document's abbreviations section?",
+    "answer": "ADH stands for Antidiuretic Hormone.",
+    "context_offset": 26543
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "Under the chapter on Research Needs, which specific topic addresses the relationship between heat tolerance and work scheduling patterns?",
+    "answer": "Section 10.6 addresses 'Heat Tolerance and Shift Work' as a research need.",
+    "context_offset": 26543
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What does the abbreviation 'SWA' relate to as indicated in the abbreviations list?",
+    "answer": "SWA relates to skin wettedness; specifically, Aw/SWADu \u00d7 100 is defined as 'Wettedness, Percent of Skin.'",
+    "context_offset": 26543
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "In 2011, how many workers died from environmental heat exposure, and which industry had the highest number of fatalities?",
+    "answer": "40 workers died from exposure to environmental heat in 2011. Eighteen of these workers died in the construction industry, making it the industry with the highest number of heat-related fatalities.",
+    "context_offset": 185806
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What was the range of WBGT measurements recorded inside the aluminum smelter potrooms, and what was the mean outdoor temperature during the evaluation period?",
+    "answer": "The WBGT measurements inside the potrooms ranged from 28.3\u00b0C to 48.9\u00b0C (83\u00b0F to 120\u00b0F). The mean outdoor temperature for the 5 days of evaluation was 25.6\u00b0C (78\u00b0F).",
+    "context_offset": 185806
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "At the automobile parts manufacturing facility, how many of the 13 core body temperature measurements showed signs of dehydration, and how many met or exceeded the 1.5% guideline for adequate hydration?",
+    "answer": "Nine of the 13 measurements taken over the 2 days showed signs of dehydration (post-weight was less than pre-weight). Three of these nine measures met or exceeded the 1.5% guideline for adequate hydration.",
+    "context_offset": 185806
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What method was used to monitor core body temperature in workers at the automobile parts manufacturing facility, and what additional physiological parameters were tracked?",
+    "answer": "Core body temperature was monitored using wireless devices that are swallowed by the workers. In addition, heart rate and skin temperature were monitored with other devices, and pre- and post-shift body weights were measured to determine degree of dehydration.",
+    "context_offset": 185806
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What post-shift blood and urine findings were observed in aluminum smelter potroom workers, and what condition did several participating workers show evidence of?",
+    "answer": "Post-shift values for blood bicarbonate, blood urea nitrogen (BUN), creatinine, and urine specific gravity increased significantly, and plasma volume depletion was suggested by a substantial decrease in the BUN to creatinine ratio and potassium level. Several participating workers had evidence of acute kidney injury, which may have been caused by volume depletion rhabdomyolysis resulting from excess heat stress exposure or extreme physical activity.",
+    "context_offset": 185806
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "According to the OSHA SACHS recommendations, on what time-weighted average duration are the threshold WBGT values and work levels based?",
+    "answer": "The threshold WBGT values and work levels are based on a 120-minute TWA (time-weighted average).",
+    "context_offset": 371612
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What specific WBGT threshold values does AIHA note for 'heavy' and 'very heavy' work levels?",
+    "answer": "AIHA notes that the WBGT threshold for heavy work is 25\u00b0C\u201326\u00b0C, and for very heavy work it is 23\u00b0C\u201325\u00b0C.",
+    "context_offset": 371612
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What concern was identified following Cal/OSHA's 2010 heat-related illness prevention campaign regarding immigrant workers?",
+    "answer": "The report concluded that many immigrant workers are afraid of contacting government agencies about hazards at work, so Cal/OSHA planned a hotline that would employ community sources to handle phone calls.",
+    "context_offset": 371612
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "According to the fluid replacement table adapted from DOD [2007], what is the maximum recommended hourly fluid intake, and what is the general daily fluid intake limit?",
+    "answer": "Fluid intake should not exceed 1.5 quarts per hour, and daily fluid intake generally should not exceed 12 quarts, though highly conditioned persons who may require greater than 12 quarts daily are not subject to this suggestion.",
+    "context_offset": 371612
+  },
+  {
+    "doc": "medicine",
+    "domain": "medical/occupational health",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What WBGT threshold does the ACSM recommend should not be exceeded for conducting races of 10 km or longer?",
+    "answer": "According to ACSM recommendations, races of 10 km or longer should not be conducted when the WBGT exceeds 28\u00b0C (82.4\u00b0F).",
+    "context_offset": 371612
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "How many States still prohibited abortion at all stages at the time of the Roe v. Wade decision in 1973?",
+    "answer": "At the time of Roe, 30 States still prohibited abortion at all stages.",
+    "context_offset": 22132
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "In Planned Parenthood v. Casey, how did the nine Justices divide in their positions on Roe v. Wade?",
+    "answer": "Two Justices expressed no desire to change Roe in any way, four others wanted to overrule the decision in its entirety, and the three remaining Justices who jointly signed the controlling opinion took a third position that adhered to Roe's 'central holding' on the basis of stare decisis.",
+    "context_offset": 22132
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What specific rule did Casey substitute after throwing out Roe's trimester scheme?",
+    "answer": "Casey substituted a new rule under which States were forbidden to adopt any regulation that imposed an 'undue burden' on a woman's right to have an abortion, though the decision provided no clear guidance about the difference between a 'due' and an 'undue' burden.",
+    "context_offset": 22132
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "According to the opinion, for how long after the adoption of the Constitution was each State permitted to address the issue of abortion in accordance with the views of its citizens?",
+    "answer": "For the first 185 years after the adoption of the Constitution, each State was permitted to address the issue of abortion in accordance with the views of its citizens, until Roe v. Wade was decided in 1973.",
+    "context_offset": 22132
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What was the assessment of Roe v. Wade given by the prominent constitutional scholar quoted in the opinion, who stated he would have voted for a similar statute as a legislator?",
+    "answer": "The scholar, J. Ely, writing in the Yale Law Journal in 1973, memorably assessed that Roe was 'not constitutional law' at all and gave 'almost no sense of an obligation to try to be.'",
+    "context_offset": 22132
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "According to the Casey plurality opinion, why were traditional reliance interests not implicated in the context of abortion rights?",
+    "answer": "The controlling opinion in Casey conceded that traditional reliance interests were not implicated because getting an abortion is generally 'unplanned activity,' and 'reproductive planning could take virtually immediate account of any sudden restoration of state authority to ban abortions.'",
+    "context_offset": 154928
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What percentage of voters who cast ballots in the November 2020 election in Mississippi were women, and what percentage of Mississippi's population do women constitute?",
+    "answer": "Women constituted 55.5 percent of the voters who cast ballots in Mississippi in the November 2020 election, while making up around 51.5 percent of the population of Mississippi.",
+    "context_offset": 154928
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What empirical question does the Court identify as making the Casey plurality's intangible form of reliance difficult to assess?",
+    "answer": "The Court identifies the effect of the abortion right on society and in particular on the lives of women as the hard empirical question, noting it is difficult for anyone\u2014and in particular for a court\u2014to assess.",
+    "context_offset": 154928
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "According to the opinion, what types of reliance interests do the Court's cases emphasize, in contrast to the intangible reliance endorsed by the Casey plurality?",
+    "answer": "The Court's cases emphasize very concrete reliance interests, like those that develop in 'cases involving property and contract rights,' as cited from Payne v. Tennessee.",
+    "context_offset": 154928
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What was the essential argument featured in the Casey plurality opinion regarding the Court's institutional legitimacy and overruling Roe?",
+    "answer": "The argument was that the American people's belief in the rule of law would be shaken if they lost respect for the Court as an institution deciding cases on principle rather than 'social and political pressures,' and that overruling Roe would be perceived as a 'surrender to political pressure' made 'under fire,' so preserving public approval weighed heavily in favor of retaining Roe.",
+    "context_offset": 154928
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "By what vote margin did the Roe Court hold that the choice to terminate a pregnancy in earlier stages must belong to a woman?",
+    "answer": "The Roe Court held by a 7-to-2 vote that in the earlier stages of pregnancy, the contested choice must belong to a woman, in consultation with her family and doctor.",
+    "context_offset": 309857
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "According to the dissent, what specific reason does the Court reverse course from Roe and Casey?",
+    "answer": "The dissent states the Court reverses course for one reason and one reason only: because the composition of this Court has changed.",
+    "context_offset": 309857
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "Under the framework established in Roe, what restrictions could a State impose during the first trimester of pregnancy?",
+    "answer": "In the first trimester of pregnancy, the State could not interfere at all with the decision to terminate a pregnancy.",
+    "context_offset": 309857
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What three specific state interests did the Roe Court recognize as 'important interests' justifying regulation of abortion?",
+    "answer": "The Roe Court recognized important state interests in 'protecting potential life,' 'maintaining medical standards,' and 'safeguarding [the] health' of the woman.",
+    "context_offset": 309857
+  },
+  {
+    "doc": "law",
+    "domain": "legal/constitutional law",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "How many times did the Court expressly reaffirm Roe in the 20 years between Roe and Casey, according to the dissent?",
+    "answer": "In the 20 years between Roe and Casey, the Court expressly reaffirmed Roe on two occasions, and applied it on many more.",
+    "context_offset": 309857
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What two options does a patent holder's letter of assurance to NIST must state according to the patent disclosure notice?",
+    "answer": "The letter of assurance must state either (1) a general disclaimer that the holder does not hold and does not currently intend holding any essential patent claim(s), or (2) that they will negotiate royalty-free or royalty-bearing licenses with other parties on a demonstrably nondiscriminatory basis with reasonable terms and conditions.",
+    "context_offset": 7911
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What email address does the document provide for obtaining details about patent claims related to this publication?",
+    "answer": "Details may be obtained from zerotrust-arch@nist.gov.",
+    "context_offset": 7911
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "How many deployment scenarios or use cases are covered in Section 4 of the document, and what is the first one listed?",
+    "answer": "Section 4 covers five deployment scenarios/use cases, and the first one listed is 'Enterprise with Satellite Facilities.'",
+    "context_offset": 7911
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "What are the three ZTA approach variations described under Section 3.1?",
+    "answer": "The three ZTA approach variations are: ZTA Using Enhanced Identity Governance, ZTA Using Micro-Segmentation, and ZTA Using Network Infrastructure and Software Defined Perimeters.",
+    "context_offset": 7911
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "early",
+    "position_pct": 0.15,
+    "question": "How many threats associated with Zero Trust Architecture are identified in Section 5, and what is the last threat listed?",
+    "answer": "Seven threats are identified in Section 5, and the last one listed is 'Use of Non-person Entities (NPE) in ZTA Administration.'",
+    "context_offset": 7911
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "In the Device Agent/Gateway-Based Deployment model, what information may the policy administrator configure and provide when a request is authorized?",
+    "answer": "If the request is authorized, the policy administrator configures a communication channel between the device agent and the relevant resource gateway via the control plane. This may include information such as an internet protocol (IP) address, port information, session key, or similar security artifacts.",
+    "context_offset": 55380
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "Under what conditions is the connection between the device agent and resource gateway terminated in the Device Agent/Gateway model?",
+    "answer": "The connection is terminated when the workflow is completed or when triggered by the policy administrator due to a security event, such as session time-out or failure to reauthenticate.",
+    "context_offset": 55380
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "Why is the Device Agent/Gateway-Based Deployment model described as appropriate for enterprises that do not want a BYOD policy?",
+    "answer": "Access is possible only via the device agent, which can be placed on enterprise-owned assets, making it suitable for enterprises that do not want a Bring Your Own Device (BYOD) policy in place.",
+    "context_offset": 55380
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "What is identified as a downside of the Enclave-Based Deployment model compared to the Device Agent/Gateway model?",
+    "answer": "The downside is that the gateway protects a collection of resources and may not be able to protect each resource individually. This may also allow for subjects to see resources which they do not have privileges to access.",
+    "context_offset": 55380
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "middle",
+    "position_pct": 0.475,
+    "question": "In the ZTA approach using network infrastructure and software defined perimeters, what role does the Policy Administrator (PA) serve?",
+    "answer": "In this approach, the PA acts as the network controller that sets up and reconfigures the network based on the decisions made by the Policy Engine (PE). Clients continue to request access via PEPs, which are managed by the PA component.",
+    "context_offset": 55380
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What are the two types of security capabilities defined in the TIC 3.0 Security Capability Handbook?",
+    "answer": "The two types are: (1) Universal Security Capabilities that apply at the enterprise level, and (2) PEP Security Capabilities that are network-level capabilities to be applied to multiple policy enforcement points (PEPs), as defined in TIC use cases.",
+    "context_offset": 110760
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What is NCPS operationally known as, and what four main capabilities does it deliver?",
+    "answer": "NCPS is operationally known as EINSTEIN. It delivers intrusion detection, advanced analytics, information sharing, and intrusion prevention capabilities to defend the Federal Government from cyber threats.",
+    "context_offset": 110760
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "According to the text, what baseline must an enterprise reach before it becomes possible to deploy a significant ZT-focused environment?",
+    "answer": "The baseline includes having assets, subjects, business processes, traffic flows, and dependency mappings identified and cataloged for the enterprise.",
+    "context_offset": 110760
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "What types of data resources and applications are identified as good candidates for a ZTA approach under the Cloud Smart and Federal Data Strategy policies?",
+    "answer": "Data resources and applications and services that are primarily cloud-based or primarily used by remote workers are good candidates for a ZTA approach, because the subjects and resources are located outside of the enterprise network perimeter and are likely to see the most benefit in use, scalability, and security.",
+    "context_offset": 110760
+  },
+  {
+    "doc": "cs",
+    "domain": "computer science/cybersecurity",
+    "position": "late",
+    "position_pct": 0.8,
+    "question": "How does the text characterize the relationship between TIC 3.0's focus and ZTA's scope?",
+    "answer": "TIC 3.0 is focused on network-based security protections, whereas ZTA is a more inclusive architecture addressing application, user, and data protections.",
+    "context_offset": 110760
+  }
+]

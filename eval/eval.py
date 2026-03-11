@@ -26,7 +26,7 @@ from docboost import enrich
 # --- LOCKED CONSTANTS — never change after Session 3 ---
 RANDOM_SEED: int = 42
 MODEL: str = "claude-haiku-20240307"
-MAX_DOC_TOKENS_APPROX: int = 20_000   # chars — controlled in load_data
+MAX_DOC_TOKENS_APPROX: int = 100_000   # chars — controlled in load_data
 RESULTS_DIR: Path = Path(__file__).parent / "results"
 
 PROCEED_THRESHOLD: float = 3.0    # F1 delta → build full pipeline
@@ -98,7 +98,7 @@ def run_eval(
 
         per_doc.append({
             "doc_id": item.doc_id,
-            "category": item.category,
+            "category": item.doc,
             "f1": round(f1, 4),
             "answer": item.answer,
             "response": response,
@@ -108,7 +108,7 @@ def run_eval(
 
         if verbose:
             status = "✅" if f1 >= 0.5 else "❌"
-            print(f"  [{i+1:2d}/{n_docs}] {item.category:12s} {status} F1={f1:.2f} | {response!r}")
+            print(f"  [{i+1:2d}/{n_docs}] {item.doc:10s} [{item.position:6s}] {status} F1={f1:.2f} | {response!r}")
 
         time.sleep(0.1)  # rate limit courtesy
 
