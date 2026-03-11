@@ -13,6 +13,7 @@ BAND_A_MIN: int = 3
 BAND_A_MAX: int = 5
 BAND_B_MIN: int = 6
 BAND_B_MAX: int = 10
+MIN_PHRASE_WORDS: int = 2   # filter single-word + numeric-only phrases
 
 
 def _clean_text(text: str) -> str:
@@ -27,6 +28,21 @@ def _clean_text(text: str) -> str:
 def _count_raw_freq(text: str, ngram: str) -> int:
     """Count raw occurrences of an n-gram in the text (case-insensitive)."""
     return len(re.findall(re.escape(ngram.lower()), text.lower()))
+
+
+
+def _is_meaningful_phrase(phrase: str) -> bool:
+    """
+    Return True if phrase has >=2 words and is not purely numeric.
+    Filters out: single words, years, page numbers, pure digits.
+    """
+    words = phrase.split()
+    if len(words) < MIN_PHRASE_WORDS:
+        return False
+    # reject if ALL tokens are numeric or single chars
+    if all(re.match(r'^[\d\.\-]+$', w) for w in words):
+        return False
+    return True
 
 
 def extract_repeated_phrases(
@@ -62,7 +78,7 @@ def extract_repeated_phrases(
         if score == 0.0:
             continue
         freq = _count_raw_freq(cleaned, phrase)
-        if min_freq <= freq <= max_freq:
+        if min_freq <= freq <= max_freq and _is_meaningful_phrase(phrase):
             results.append((phrase, score))
 
     results.sort(key=lambda x: x[1], reverse=True)
