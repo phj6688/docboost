@@ -1,7 +1,7 @@
 """TTR-based safety gate: skip extraction on boilerplate-heavy or sparse documents."""
 
 # --- Constants ---
-TTR_MIN: float = 0.15   # below = pure boilerplate (legal, regulatory)
+TTR_MIN: float = 0.10   # below = pure boilerplate (legal, regulatory)
 TTR_MAX: float = 0.85   # above = too sparse, nothing meaningful repeats
 MIN_WORDS: int = 500    # below = too short to matter
 
