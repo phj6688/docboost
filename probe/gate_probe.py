@@ -51,30 +51,29 @@ def insert_fact(text: str, position_pct: float, fact: str) -> str:
 
 
 def query_llm(client, document: str, question: str) -> str:
-    response = client.chat.completions.create(
-        model="gpt-4o-mini",
+    response = client.messages.create(
+        model="claude-haiku-20240307",
+        max_tokens=50,
         messages=[
             {"role": "user", "content": f"{question}\n\nDocument:\n{document}"},
         ],
-        max_tokens=50,
-        temperature=0,
     )
-    return response.choices[0].message.content.strip()
+    return response.content[0].text.strip()
 
 
 def run_gate_probe() -> None:
-    api_key = os.environ.get("OPENAI_API_KEY", "")
-    if not api_key:
-        raise EnvironmentError("OPENAI_API_KEY not set")
-
     try:
-        import openai
+        import anthropic
     except ImportError:
         import subprocess
-        subprocess.check_call([sys.executable, "-m", "pip", "install", "openai", "-q"])
-        import openai
+        subprocess.check_call([sys.executable, "-m", "pip", "install", "anthropic", "-q"])
+        import anthropic
 
-    client = openai.OpenAI(api_key=api_key)
+    # Route through local Anthropic proxy — no external API key needed
+    client = anthropic.Anthropic(
+        base_url="http://localhost:18791",
+        api_key="placeholder",
+    )
 
     print("Generating test document (~12K chars)...")
     doc = generate_long_doc(target_chars=12000)
