@@ -1,0 +1,9 @@
+TASKSPEC*.md
+HANDOFF*.md
+AUDIT*.md
+.env
+__pycache__/
+*.pyc
+.venv/
+eval/results/
+docboost.log
