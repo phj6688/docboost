@@ -6,10 +6,10 @@ import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 
 # --- Constants ---
-DEFAULT_MIN_FREQ: int = 3
+DEFAULT_MIN_FREQ: int = 2          # lowered from 3 → captures case-specific terms that appear only twice
 DEFAULT_MAX_FREQ: int = 8
 DEFAULT_NGRAM_RANGE: tuple[int, int] = (1, 4)
-BAND_A_MIN: int = 3
+BAND_A_MIN: int = 2                # lowered from 3 to match new default
 BAND_A_MAX: int = 5
 BAND_B_MIN: int = 6
 BAND_B_MAX: int = 10
@@ -89,7 +89,7 @@ def extract_dual_bands(text: str) -> tuple[list[str], list[str]]:
     """
     Extract two frequency bands separately.
     Returns (band_a, band_b):
-      band_a: phrases appearing 3–5 times (primary thesis candidates)
+      band_a: phrases appearing 2–5 times (primary thesis candidates, includes rare case-specific terms)
       band_b: phrases appearing 6–10 times (elaboration candidates)
     """
     band_a = extract_repeated_phrases(text, min_freq=BAND_A_MIN, max_freq=BAND_A_MAX)
