@@ -92,6 +92,23 @@ def _rerank_by_focus(phrases: list[str], focus_terms: list[str]) -> list[str]:
     return [p for _, p in promoted] + demoted
 
 
+def _build_focus_instruction(focus_terms: list[str]) -> str:
+    """
+    Build a strong section-targeting instruction from focus terms.
+    When focus terms are present, instruct the LLM to locate and use ONLY
+    the passage that discusses those specific terms, preventing it from
+    drifting to unrelated sections in multi-topic documents.
+    """
+    if not focus_terms:
+        return ""
+    terms_str = ", ".join(focus_terms)
+    return (
+        f"IMPORTANT: The document may contain multiple sections or case studies. "
+        f"Find and use ONLY the passage that specifically discusses: {terms_str}. "
+        f"Ignore all other sections."
+    )
+
+
 @dataclass
 class EnrichedPrompt:
     enriched_prompt: str
@@ -115,7 +132,7 @@ def build_enriched_prompt(
 
     Format A (extraction active):
         Key concepts in this document: phrase1, phrase2, ...
-        Focus on: term1, term2, ...   <- derived from the question
+        IMPORTANT: Find and use ONLY the passage that specifically discusses: ...
 
         {task_prompt}
 
@@ -124,7 +141,7 @@ def build_enriched_prompt(
         {document}
 
     Format B (extraction inactive):
-        Focus on: term1, term2, ...   <- derived from the question
+        IMPORTANT: Find and use ONLY the passage that specifically discusses: ...
 
         {task_prompt}
 
@@ -134,7 +151,7 @@ def build_enriched_prompt(
 
     Caps injected header at MAX_PHRASES phrases and MAX_HEADER_WORDS words.
     If extraction_active is False, returns the raw prompt with only the
-    conciseness instruction and focus hint prepended.
+    conciseness instruction and focus instruction prepended.
 
     Phrases are reranked so those overlapping with question focus terms
     appear first, guiding the LLM toward question-relevant document sections.
@@ -142,12 +159,12 @@ def build_enriched_prompt(
     raw_words = len((task_prompt + " " + document).split())
 
     focus_terms = _extract_focus_terms(task_prompt)
-    focus_line = "Focus on: " + ", ".join(focus_terms) if focus_terms else ""
+    focus_instruction = _build_focus_instruction(focus_terms)
 
     if not extraction_active or not phrases:
         parts = []
-        if focus_line:
-            parts.append(focus_line)
+        if focus_instruction:
+            parts.append(focus_instruction)
         parts.extend([task_prompt, CONCISENESS_INSTRUCTION, document])
         enriched = "\n\n".join(parts)
         enriched_words = len(enriched.split())
@@ -179,8 +196,8 @@ def build_enriched_prompt(
 
     concepts_line = "Key concepts in this document: " + ", ".join(trimmed)
     parts = [concepts_line]
-    if focus_line:
-        parts.append(focus_line)
+    if focus_instruction:
+        parts.append(focus_instruction)
     parts.extend([task_prompt, CONCISENESS_INSTRUCTION, document])
     enriched = "\n\n".join(parts)
     enriched_words = len(enriched.split())
