@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "docboost"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "scikit-learn",
+    "keybert",
+    "sentence-transformers",
+    "anthropic",
+    "python-dotenv",
+    "pytest",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["docboost*"]

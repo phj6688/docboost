@@ -1,0 +1,81 @@
+"""TF-IDF based repeated phrase extractor for docboost."""
+import re
+from pathlib import Path
+
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# --- Constants ---
+DEFAULT_MIN_FREQ: int = 3
+DEFAULT_MAX_FREQ: int = 8
+DEFAULT_NGRAM_RANGE: tuple[int, int] = (1, 4)
+BAND_A_MIN: int = 3
+BAND_A_MAX: int = 5
+BAND_B_MIN: int = 6
+BAND_B_MAX: int = 10
+
+
+def _clean_text(text: str) -> str:
+    """Strip URLs, markdown headers, HTML tags before extraction."""
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"^#+\s+", " ", text, flags=re.MULTILINE)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    return text.strip()
+
+
+def _count_raw_freq(text: str, ngram: str) -> int:
+    """Count raw occurrences of an n-gram in the text (case-insensitive)."""
+    return len(re.findall(re.escape(ngram.lower()), text.lower()))
+
+
+def extract_repeated_phrases(
+    text: str,
+    min_freq: int = DEFAULT_MIN_FREQ,
+    max_freq: int = DEFAULT_MAX_FREQ,
+    ngram_range: tuple[int, int] = DEFAULT_NGRAM_RANGE,
+) -> list[str]:
+    """
+    Extract n-grams appearing between min_freq and max_freq times.
+    Returns list of phrases sorted by TF-IDF score descending.
+    """
+    cleaned = _clean_text(text)
+    if not cleaned:
+        return []
+
+    vectorizer = TfidfVectorizer(
+        ngram_range=ngram_range,
+        stop_words="english",
+        max_features=5000,
+        sublinear_tf=True,
+    )
+    try:
+        tfidf_matrix = vectorizer.fit_transform([cleaned])
+    except ValueError:
+        return []
+
+    feature_names: list[str] = vectorizer.get_feature_names_out().tolist()
+    tfidf_scores: list[float] = tfidf_matrix.toarray()[0].tolist()
+
+    results: list[tuple[str, float]] = []
+    for phrase, score in zip(feature_names, tfidf_scores):
+        if score == 0.0:
+            continue
+        freq = _count_raw_freq(cleaned, phrase)
+        if min_freq <= freq <= max_freq:
+            results.append((phrase, score))
+
+    results.sort(key=lambda x: x[1], reverse=True)
+    return [phrase for phrase, _ in results]
+
+
+def extract_dual_bands(text: str) -> tuple[list[str], list[str]]:
+    """
+    Extract two frequency bands separately.
+    Returns (band_a, band_b):
+      band_a: phrases appearing 3–5 times (primary thesis candidates)
+      band_b: phrases appearing 6–10 times (elaboration candidates)
+    """
+    band_a = extract_repeated_phrases(text, min_freq=BAND_A_MIN, max_freq=BAND_A_MAX)
+    band_b = extract_repeated_phrases(text, min_freq=BAND_B_MIN, max_freq=BAND_B_MAX)
+    return band_a, band_b
