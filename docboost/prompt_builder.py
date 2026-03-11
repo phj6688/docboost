@@ -4,6 +4,11 @@ from dataclasses import dataclass
 MAX_PHRASES: int = 20
 MAX_HEADER_WORDS: int = 100
 
+CONCISENESS_INSTRUCTION: str = (
+    "Answer concisely and directly in 1-2 sentences. "
+    "Do not add commentary, formatting, or explanation beyond what is asked."
+)
+
 
 @dataclass
 class EnrichedPrompt:
@@ -26,25 +31,38 @@ def build_enriched_prompt(
     """
     Assemble an enriched prompt using Injection Format A.
 
-    Format A:
+    Format A (extraction active):
         Key concepts in this document: phrase1, phrase2, ...
 
         {task_prompt}
 
+        Answer concisely and directly in 1-2 sentences. ...
+
+        {document}
+
+    Format B (extraction inactive):
+        {task_prompt}
+
+        Answer concisely and directly in 1-2 sentences. ...
+
         {document}
 
     Caps injected header at MAX_PHRASES phrases and MAX_HEADER_WORDS words.
-    If extraction_active is False, returns the raw prompt unchanged.
+    If extraction_active is False, returns the raw prompt with only the
+    conciseness instruction prepended.
     """
     raw_words = len((task_prompt + " " + document).split())
 
     if not extraction_active or not phrases:
+        enriched = f"{task_prompt}\n\n{CONCISENESS_INSTRUCTION}\n\n{document}"
+        enriched_words = len(enriched.split())
+        overhead = (enriched_words / raw_words) - 1.0 if raw_words > 0 else 0.0
         return EnrichedPrompt(
-            enriched_prompt=f"{task_prompt}\n\n{document}",
+            enriched_prompt=enriched,
             extracted_phrases=[],
             filtered_phrases=filtered_phrases or [],
             ttr=ttr,
-            token_overhead=0.0,
+            token_overhead=overhead,
             extraction_active=False,
         )
 
@@ -62,7 +80,7 @@ def build_enriched_prompt(
         word_count += len(phrase_words)
 
     header = "Key concepts in this document: " + ", ".join(trimmed)
-    enriched = f"{header}\n\n{task_prompt}\n\n{document}"
+    enriched = f"{header}\n\n{task_prompt}\n\n{CONCISENESS_INSTRUCTION}\n\n{document}"
     enriched_words = len(enriched.split())
     overhead = (enriched_words / raw_words) - 1.0 if raw_words > 0 else 0.0
 
