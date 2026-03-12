@@ -47,7 +47,7 @@ _parser.add_argument('--iterations', type=int, default=10)
 _args, _ = _parser.parse_known_args()
 N_ITERATIONS = _args.iterations
 BASELINE_F1 = 32.47   # locked from run_20260311T210435_baseline.json
-RESEARCH_MODEL = "claude-opus-4-5"
+RESEARCH_MODEL = "claude-opus-4-6"
 EVAL_N_DOCS = 45
 LOG_PATH = REPO_DIR / "research_loop.log"
 
