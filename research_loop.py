@@ -30,6 +30,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
+import argparse
 import anthropic
 
 # --- Config ---
@@ -40,7 +41,11 @@ MUTABLE_FILES = [
     "docboost/dedup.py",
     "docboost/prompt_builder.py",
 ]
-N_ITERATIONS = 10
+# N_ITERATIONS set via --iterations CLI arg (default 10)
+_parser = argparse.ArgumentParser()
+_parser.add_argument('--iterations', type=int, default=10)
+_args, _ = _parser.parse_known_args()
+N_ITERATIONS = _args.iterations
 BASELINE_F1 = 32.47   # locked from run_20260311T210435_baseline.json
 RESEARCH_MODEL = "claude-opus-4-5"
 EVAL_N_DOCS = 45
