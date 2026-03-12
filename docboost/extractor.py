@@ -15,6 +15,10 @@ BAND_B_MIN: int = 6
 BAND_B_MAX: int = 10
 MIN_PHRASE_WORDS: int = 2   # filter single-word + numeric-only phrases
 
+# Numeric single-occurrence phrases get this score multiplier (lower priority
+# than repeated phrases but still surfaced when budget allows)
+_NUMERIC_SCORE_MULTIPLIER: float = 0.4
+
 
 def _clean_text(text: str) -> str:
     """Strip URLs, markdown headers, HTML tags before extraction."""
@@ -29,6 +33,15 @@ def _count_raw_freq(text: str, ngram: str) -> int:
     """Count raw occurrences of an n-gram in the text (case-insensitive)."""
     return len(re.findall(re.escape(ngram.lower()), text.lower()))
 
+
+def _contains_numeric(phrase: str) -> bool:
+    """
+    Return True if the phrase contains at least one numeric token.
+    Matches integers, decimals, and mixed alphanumeric codes that carry
+    a quantitative meaning (e.g. '55.5', '12', 'BUN' is excluded but
+    '55.5 percent', 'creatinine ratio 0.9' would match).
+    """
+    return bool(re.search(r'\b\d[\d\.]*\b', phrase))
 
 
 def _is_meaningful_phrase(phrase: str) -> bool:
@@ -54,6 +67,11 @@ def extract_repeated_phrases(
     """
     Extract n-grams appearing between min_freq and max_freq times.
     Returns list of phrases sorted by TF-IDF score descending.
+
+    Additionally appends single-occurrence numeric phrases (e.g. exact
+    percentages, measurements, lab values) at reduced priority so that
+    critical one-time statistics are available for the LLM without
+    overwhelming the header with low-value singletons.
     """
     cleaned = _clean_text(text)
     if not cleaned:
@@ -74,13 +92,35 @@ def extract_repeated_phrases(
     tfidf_scores: list[float] = tfidf_matrix.toarray()[0].tolist()
 
     results: list[tuple[str, float]] = []
+    included_phrases: set[str] = set()
+
     for phrase, score in zip(feature_names, tfidf_scores):
         if score == 0.0:
             continue
         freq = _count_raw_freq(cleaned, phrase)
         if min_freq <= freq <= max_freq and _is_meaningful_phrase(phrase):
             results.append((phrase, score))
+            included_phrases.add(phrase)
 
+    # Secondary pass: single-occurrence numeric phrases carry critical
+    # quantitative facts (exact percentages, lab values, measurements)
+    # that are systematically excluded by min_freq but are precisely what
+    # the LLM needs for high-precision answers.
+    numeric_bonus: list[tuple[str, float]] = []
+    for phrase, score in zip(feature_names, tfidf_scores):
+        if score == 0.0:
+            continue
+        if phrase in included_phrases:
+            continue
+        freq = _count_raw_freq(cleaned, phrase)
+        if (
+            freq == 1
+            and _is_meaningful_phrase(phrase)
+            and _contains_numeric(phrase)
+        ):
+            numeric_bonus.append((phrase, score * _NUMERIC_SCORE_MULTIPLIER))
+
+    results.extend(numeric_bonus)
     results.sort(key=lambda x: x[1], reverse=True)
     return [phrase for phrase, _ in results]
 
