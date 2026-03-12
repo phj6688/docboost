@@ -10,9 +10,12 @@ CONCISENESS_INSTRUCTION: str = (
     "Answer concisely and directly in 1-2 sentences using only information from the document. "
     "Do not add notes, caveats, or disclaimers about what the document does or does not contain. "
     "Do not add commentary, formatting, or explanation beyond what is asked. "
+    "Do not use markdown formatting such as bold (**text**), italics, or bullet points. "
     "CRITICAL: Give your single best answer immediately and do not revise it. "
-    "Do not use phrases like 'Wait', 'However', 'But', 'Actually', or any language that "
-    "retracts or qualifies your initial answer. Commit to your first answer without backtracking."
+    "Do not use phrases like 'Wait', 'However', 'But', 'Actually', 'Note:', "
+    "'Please note', 'Important note', 'Disclaimer', 'Important:', "
+    "or any language that retracts, qualifies, or comments on your initial answer. "
+    "Commit to your first answer without backtracking or appending any follow-up remarks."
 )
 
 # Common English stopwords to exclude from the focus hint
