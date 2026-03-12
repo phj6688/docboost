@@ -6,7 +6,8 @@ MAX_PHRASES: int = 20
 MAX_HEADER_WORDS: int = 100
 
 CONCISENESS_INSTRUCTION: str = (
-    "Answer concisely and directly in 1-2 sentences. "
+    "Answer concisely and directly in 1-2 sentences using only information from the document. "
+    "Do not add notes, caveats, or disclaimers about what the document does or does not contain. "
     "Do not add commentary, formatting, or explanation beyond what is asked."
 )
 
