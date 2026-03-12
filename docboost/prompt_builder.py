@@ -92,15 +92,35 @@ def _rerank_by_focus(phrases: list[str], focus_terms: list[str]) -> list[str]:
     return [p for _, p in promoted] + demoted
 
 
-def _build_focus_instruction(focus_terms: list[str]) -> str:
+def _build_focus_instruction(focus_terms: list[str], document: str = "") -> str:
     """
     Build a strong section-targeting instruction from focus terms.
     When focus terms are present, instruct the LLM to locate and use ONLY
     the passage that discusses those specific terms, preventing it from
     drifting to unrelated sections in multi-topic documents.
+
+    IMPORTANT: Only terms that actually appear in the document are included.
+    If no focus terms appear in the document, returns empty string to avoid
+    generating a focus instruction that causes the LLM to falsely conclude
+    the document lacks the relevant passage.
     """
     if not focus_terms:
         return ""
+
+    # Cross-reference focus terms against document vocabulary.
+    # Only keep terms that appear as whole words in the document text.
+    if document:
+        doc_lower = document.lower()
+        matched_terms = [
+            t for t in focus_terms
+            if re.search(r'\b' + re.escape(t.lower()) + r'\b', doc_lower)
+        ]
+        # If none of the focus terms appear in the document, suppress the
+        # instruction entirely — a mismatched restriction is worse than none.
+        if not matched_terms:
+            return ""
+        focus_terms = matched_terms
+
     terms_str = ", ".join(focus_terms)
     return (
         f"IMPORTANT: The document may contain multiple sections or case studies. "
@@ -155,11 +175,16 @@ def build_enriched_prompt(
 
     Phrases are reranked so those overlapping with question focus terms
     appear first, guiding the LLM toward question-relevant document sections.
+
+    Focus instruction is suppressed when none of the question-derived focus
+    terms appear in the document, preventing false refusals on multi-topic docs.
     """
     raw_words = len((task_prompt + " " + document).split())
 
     focus_terms = _extract_focus_terms(task_prompt)
-    focus_instruction = _build_focus_instruction(focus_terms)
+    # Pass document so mismatched focus terms are filtered out before
+    # the restrictive instruction is built.
+    focus_instruction = _build_focus_instruction(focus_terms, document)
 
     if not extraction_active or not phrases:
         parts = []
