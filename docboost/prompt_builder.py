@@ -8,10 +8,11 @@ MAX_HEADER_WORDS: int = 100
 CONCISENESS_INSTRUCTION: str = (
     "The answer to this question is present in the document. "
     "Answer concisely and directly in 1-2 sentences using only information from the document. "
-    "NEVER say that information is missing, absent, not described, or not present — "
-    "instead, extract the answer from the closest relevant passage in the document. "
-    "Do not add notes, caveats, disclaimers, or commentary about document coverage. "
-    "Do not add formatting or explanation beyond what is asked."
+    "Do not add notes, caveats, or disclaimers about what the document does or does not contain. "
+    "Do not add commentary, formatting, or explanation beyond what is asked. "
+    "CRITICAL: Give your single best answer immediately and do not revise it. "
+    "Do not use phrases like 'Wait', 'However', 'But', 'Actually', or any language that "
+    "retracts or qualifies your initial answer. Commit to your first answer without backtracking."
 )
 
 # Common English stopwords to exclude from the focus hint
