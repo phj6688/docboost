@@ -131,9 +131,7 @@ def _build_focus_instruction(focus_terms: list[str], document: str = "") -> str:
 
     terms_str = ", ".join(focus_terms)
     return (
-        f"IMPORTANT: The document may contain multiple sections or case studies. "
-        f"Find and use ONLY the passage that specifically discusses: {terms_str}. "
-        f"Ignore all other sections."
+        f"Focus on the parts of the document related to: {terms_str}."
     )
 
 
