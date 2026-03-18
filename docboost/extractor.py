@@ -9,7 +9,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 DEFAULT_MIN_FREQ: int = 2          # lowered from 3 → captures case-specific terms that appear only twice
 DEFAULT_MAX_FREQ: int = 8
 DEFAULT_NGRAM_RANGE: tuple[int, int] = (1, 4)
-BAND_A_MIN: int = 2                # lowered from 3 to match new default
+BAND_A_MIN: int = 1                # lowered from 2 to capture single-occurrence key terms
 BAND_A_MAX: int = 5
 BAND_B_MIN: int = 6
 BAND_B_MAX: int = 10
