@@ -15,7 +15,9 @@ CONCISENESS_INSTRUCTION: str = (
     "Do not use phrases like 'Wait', 'However', 'But', 'Actually', 'Note:', "
     "'Please note', 'Important note', 'Disclaimer', 'Important:', "
     "or any language that retracts, qualifies, or comments on your initial answer. "
-    "Commit to your first answer without backtracking or appending any follow-up remarks."
+    "Commit to your first answer without backtracking or appending any follow-up remarks. "
+    "Never start your answer with 'According to the document' or 'The document states'. "
+    "Quote the relevant passage directly instead of paraphrasing."
 )
 
 # Common English stopwords to exclude from the focus hint
