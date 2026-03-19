@@ -2,7 +2,7 @@
 import re
 from dataclasses import dataclass
 
-MAX_PHRASES: int = 20
+MAX_PHRASES: int = 12
 MAX_HEADER_WORDS: int = 100
 
 CONCISENESS_INSTRUCTION: str = (
