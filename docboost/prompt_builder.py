@@ -19,7 +19,8 @@ CONCISENESS_INSTRUCTION: str = (
     "Never start your answer with 'According to the document' or 'The document states'. "
     "Quote the relevant passage directly instead of paraphrasing. "
     "Keep your answer under 30 words. "
-    "Be specific."
+    "Be specific. "
+    "Give only the answer, nothing else."
 )
 
 # Common English stopwords to exclude from the focus hint
