@@ -79,7 +79,7 @@ def extract_repeated_phrases(
 
     vectorizer = TfidfVectorizer(
         ngram_range=ngram_range,
-        stop_words="english",
+        stop_words=None,
         max_features=5000,
         sublinear_tf=True,
     )
