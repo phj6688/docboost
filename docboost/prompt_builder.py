@@ -198,7 +198,7 @@ def build_enriched_prompt(
         parts = []
         if focus_instruction:
             parts.append(focus_instruction)
-        parts.extend([document, task_prompt, CONCISENESS_INSTRUCTION])
+        parts.extend([task_prompt, CONCISENESS_INSTRUCTION, document])
         enriched = "\n\n".join(parts)
         enriched_words = len(enriched.split())
         overhead = (enriched_words / raw_words) - 1.0 if raw_words > 0 else 0.0
@@ -231,7 +231,7 @@ def build_enriched_prompt(
     parts = [concepts_line]
     if focus_instruction:
         parts.append(focus_instruction)
-    parts.extend([document, task_prompt, CONCISENESS_INSTRUCTION])
+    parts.extend([task_prompt, CONCISENESS_INSTRUCTION, document])
     enriched = "\n\n".join(parts)
     enriched_words = len(enriched.split())
     overhead = (enriched_words / raw_words) - 1.0 if raw_words > 0 else 0.0
