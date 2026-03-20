@@ -17,7 +17,8 @@ CONCISENESS_INSTRUCTION: str = (
     "or any language that retracts, qualifies, or comments on your initial answer. "
     "Commit to your first answer without backtracking or appending any follow-up remarks. "
     "Never start your answer with 'According to the document' or 'The document states'. "
-    "Quote the relevant passage directly instead of paraphrasing."
+    "Quote the relevant passage directly instead of paraphrasing. "
+    "Keep your answer under 30 words."
 )
 
 # Common English stopwords to exclude from the focus hint
