@@ -17,7 +17,7 @@ CONCISENESS_INSTRUCTION: str = (
     "or any language that retracts, qualifies, or comments on your initial answer. "
     "Commit to your first answer without backtracking or appending any follow-up remarks. "
     "Never start your answer with 'According to the document' or 'The document states'. "
-    "Quote the relevant passage directly instead of paraphrasing. "
+    "Copy the exact words from the document verbatim. "
     "Keep your answer under 30 words. "
     "Be specific. "
     "Give only the answer, nothing else."
