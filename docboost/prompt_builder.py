@@ -230,7 +230,7 @@ def build_enriched_prompt(
         header_words.extend(phrase_words)
         word_count += len(phrase_words)
 
-    concepts_line = "Key concepts in this document: " + ", ".join(trimmed)
+    concepts_line = "Key phrases that may help answer the question: " + ", ".join(trimmed)
     parts = [concepts_line]
     if focus_instruction:
         parts.append(focus_instruction)
