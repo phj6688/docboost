@@ -7,3 +7,10 @@ __pycache__/
 .venv/
 eval/results/
 docboost.log
+
+# Forge scaffolding
+TASKSPEC*.md
+HANDOFF*.md
+AUDIT*.md
+SESSIONS*.md
+forge/
