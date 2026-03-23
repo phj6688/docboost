@@ -1,8 +1,6 @@
 """Semantic deduplication of extracted phrases using KeyBERT / CPU fallback."""
 from __future__ import annotations
 
-import torch
-
 MODEL_NAME: str = "all-MiniLM-L6-v2"
 DEFAULT_THRESHOLD: float = 0.75
 DEFAULT_MAX_PHRASES: int = 20
@@ -10,6 +8,7 @@ DEFAULT_MAX_PHRASES: int = 20
 
 def _gpu_dedup(phrases: list[str], threshold: float, max_phrases: int) -> list[str]:
     """Deduplicate using sentence-transformers embeddings on GPU."""
+    import torch
     from sentence_transformers import SentenceTransformer
     import numpy as np
 
@@ -68,6 +67,15 @@ def _cpu_dedup(phrases: list[str], threshold: float, max_phrases: int) -> list[s
     return [phrases[i] for i in kept]
 
 
+def _cuda_available() -> bool:
+    """Check CUDA availability without requiring torch at module level."""
+    try:
+        import torch
+        return torch.cuda.is_available()
+    except ImportError:
+        return False
+
+
 def semantic_dedup(
     phrases: list[str],
     threshold: float = DEFAULT_THRESHOLD,
@@ -85,6 +93,6 @@ def semantic_dedup(
     if len(phrases) == 1:
         return phrases
 
-    if torch.cuda.is_available():
+    if _cuda_available():
         return _gpu_dedup(phrases, threshold, max_phrases)
     return _cpu_dedup(phrases, threshold, max_phrases)
