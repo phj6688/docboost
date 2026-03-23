@@ -14,7 +14,13 @@ from .stoplist import filter_boilerplate
 from .dedup import semantic_dedup
 from .prompt_builder import EnrichedPrompt, build_enriched_prompt
 
-__all__ = ["enrich", "EnrichedPrompt"]
+from .api import DocBoost
+from .types import BoostedPrompt, AnswerResult, BoostConfig
+
+__all__ = [
+    "enrich", "EnrichedPrompt",
+    "DocBoost", "BoostedPrompt", "AnswerResult", "BoostConfig",
+]
 
 # --- Config ---
 _DEFAULT_LOG_PATH = Path(os.environ.get("DOCBOOST_LOG_PATH", "./docboost.log"))
